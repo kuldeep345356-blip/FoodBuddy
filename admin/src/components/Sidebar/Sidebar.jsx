@@ -19,6 +19,10 @@ const Sidebar = () => {
           <img src={assets.order_icon} alt="" />
           <p>Orders</p>
         </NavLink>
+        <NavLink to='/delivered' className="sidebar-option">
+          <img src={assets.order_icon} alt="" />
+          <p>Delivered</p>
+        </NavLink>
       </div>
     </div>
   )

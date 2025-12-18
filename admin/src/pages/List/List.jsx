@@ -88,7 +88,6 @@ const List = ({url}) => {
       if(editImage){
         formData.append('image', editImage);
       }
-
       const response = await axios.put(`${url}/api/food/update`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
@@ -129,7 +128,7 @@ const List = ({url}) => {
               <img src={item.image} alt="" />
               <p>{item.name}</p>
               <p>{item.category}</p>
-              <p>${item.price}</p>
+              <p><strong>₹</strong>{item.price}</p>
               <div style={{display:'flex',gap:12,alignItems:'center'}}>
                 <p onClick={()=> openEdit(item)} className='cursor'>Edit</p>
                 <p onClick={()=> removeFood(item._id)} className='cursor'>X</p>
@@ -175,7 +174,7 @@ const List = ({url}) => {
                     </div>
                     <div className="add-price flex-col">
                         <p>Product price</p>
-                        <input onChange={onEditChange} value={selectedItem.price} type="number" name='price' placeholder='$20'/>
+                        <input onChange={onEditChange} value={selectedItem.price} type="number" name='price' placeholder='₹20'/>
                     </div>
                 </div>
                 <div style={{display:'flex',gap:12,marginTop:12}}>

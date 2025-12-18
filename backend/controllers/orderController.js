@@ -18,25 +18,25 @@ const placeOrder = async (req, res) =>{
 
         await newOrder.save();
         await userModel.findByIdAndUpdate(req.body.userId,{cartData:{}});
-
+        const itemsCount = req.body.items.reduce((acc, item) => acc + item.quantity, 0);
         const line_items = req.body.items.map((item)=>({
             price_data :{
-                currency: "usd",
+                currency: "inr",
                 product_data:{
                     name: item.name
                 },
-                unit_amount:item.price*100*300
+                unit_amount:item.price*100
             },
             quantity: item.quantity
         }))
 
         line_items.push({
             price_data :{
-                currency:"usd",
+                currency:"inr",
                 product_data:{
                     name:"Delivery Charges"
                 },
-                unit_amount:1
+                unit_amount:itemsCount*100
             },
             quantity:1
         })
@@ -104,4 +104,23 @@ const updateStatus = async (req, res) =>{
     }
 }
 
-export {placeOrder, verifyOrder, userOrders,listOrders, updateStatus}
+// remove order (user can remove their own order)
+const removeOrder = async (req, res) =>{
+    try {
+        const orderId = req.body.id || req.body.orderId;
+        if(!orderId) return res.json({success:false, message:'Missing order id'});
+        const order = await orderModel.findById(orderId);
+        if(!order) return res.json({success:false, message:'Order not found'});
+        // only owner can delete
+        if(order.userId.toString() !== req.body.userId){
+            return res.json({success:false, message:'Not authorized to remove this order'});
+        }
+        await orderModel.findByIdAndDelete(orderId);
+        res.json({success:true, message:'Order removed'});
+    } catch (error) {
+        console.log(error)
+        res.json({success:false, message:error.message})
+    }
+}
+
+export {placeOrder, verifyOrder, userOrders,listOrders, updateStatus, removeOrder}

@@ -13,8 +13,9 @@ const Orders = ({url}) => {
   const fetchAllOrders = async () =>{
     const response = await axios.get(url+"/api/order/list");
     if(response.data.success){
-      setOrders(response.data.data);
-      console.log(response.data.data);
+      // keep only non-delivered orders in admin Orders list; delivered orders live in Delivered page
+      const active = (response.data.data || []).filter(o => (o.status || '').toLowerCase() !== 'delivered');
+      setOrders(active);
     }else{
       toast.error("Error")
     }
@@ -26,6 +27,7 @@ const Orders = ({url}) => {
       status:event.target.value
     })
     if(response.data.success){
+      toast.success('Status updated')
       await fetchAllOrders();
     }
   }
@@ -35,8 +37,9 @@ const Orders = ({url}) => {
   },[])
   return (
     <div className='order add'>
-      <h3>Order Page</h3>
+      <h3 style={{color: '#111827' , padding: '10px 0px'}}>Order Page</h3>
       <div className="order-list">
+        {orders.length===0 && <p style={{color:'#111827'}}>No orders yet.</p>}
         {orders.map((order, index)=>(
           <div key={index} className="order-item">
             <img src={assets.parcel_icon} alt="" />
@@ -58,7 +61,7 @@ const Orders = ({url}) => {
               <p className='order-item-phone'>{order.address.phone}</p>
             </div>
             <p>Itmes: {order.items.length}</p>
-            <p>${order.amount}</p>
+            <p><strong>₹</strong>{order.amount}</p>
             <select onChange={(event)=> statusHandler(event,order._id)} value={order.status} >
               <option value="Food Processing">Food Processing</option>
               <option value="Out for delivery">Out for delivery</option>

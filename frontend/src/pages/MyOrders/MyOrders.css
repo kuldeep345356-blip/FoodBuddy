@@ -14,7 +14,6 @@
     grid-template-columns: 0.5fr 2fr 1fr 1fr 2fr 1fr;
     align-items: center;
     gap: 30px;
-    font-size: 14px;
     padding: 10px 20px;
     color: #454545;
     border: 1px solid tomato;
@@ -31,6 +30,12 @@
 .my-orders-order p b {
     font-weight: 500;
     color: #454545;
+}
+
+.order-date{
+    font-size: 13px;
+    color: #6b7280;
+    margin-left: 6px;
 }
 
 .my-orders-order button{
@@ -52,4 +57,148 @@
     .my-orders-order button{
         font-size: 10px;
     }
+}
+
+/* Track Modal Styles */
+.track-modal-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.track-modal{
+    background: #fff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    padding: 0;
+    overflow: hidden;
+}
+
+.track-modal-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background: #f9f9f9;
+}
+
+.track-modal-header h3{
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.close-btn{
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.close-btn:hover{ color: #333; }
+
+.track-modal-body{
+    padding: 30px 20px;
+}
+
+.tracking-steps{
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.step{
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+}
+
+.step-circle{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #e8e8e8;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.step.active .step-circle{
+    background: #ff6b4a;
+    color: #fff;
+}
+
+.step-title{
+    margin: 5px 0 0 0;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.step-desc{
+    margin: 5px 0 0 0;
+    font-size: 12px;
+    color: #999;
+}
+
+.connector{
+    position: absolute;
+    height: 3px;
+    background: #e8e8e8;
+    top: 25px;
+    left: 0;
+    right: 0;
+    z-index: 0;
+}
+
+.connector.active{ background: #ff6b4a; }
+
+.order-details{
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.order-details p{
+    margin: 8px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.close-modal-btn{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #ff6b4a;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 0 0 12px 12px;
+}
+
+.close-modal-btn:hover{ background: #ff5233; }
+
+@media (max-width:600px){
+    .track-modal{ width: 95%; }
+    .tracking-steps{ gap: 10px; }
+    .step-circle{ width: 40px; height: 40px; font-size: 14px; }
 }

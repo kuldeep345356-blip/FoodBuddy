@@ -6,7 +6,6 @@ import foodModel from '../models/foodModel.js'
 const addFood = async (req,res) =>{
 
     let image_url = req.body.image;
-    console.log("image_url:", image_url);
     const food = new foodModel({
         name: req.body.name,
         description:req.body.description,
@@ -46,7 +45,9 @@ const updateFood = async (req,res) =>{
         food.description = req.body.description;
         food.price = req.body.price;
         food.category = req.body.category;
-        food.image = req.body.image;
+        if(req.body.image){
+            food.image = req.body.image;
+        }
 
         await food.save();
         res.json({success:true,message:'Food Updated'})

@@ -11,7 +11,6 @@ const StoreContextProvider = (props) => {
   //remove food_list state 
 
   const addToCart = async (itemId) => {
-    console.log("Adding to cart:", itemId);
     if (!cartItems[itemId]) {
       setCartItems((prev) => ({ ...prev, [itemId]: 1 }));
     } else {

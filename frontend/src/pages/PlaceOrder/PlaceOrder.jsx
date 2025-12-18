@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 const PlaceOrder = () => {
   const {getTotalCartAmount, token, food_list, cartItems, url} = useContext(StoreContext);
+  const itemsCount = Object.values(cartItems).reduce((acc, item)=> acc+item,0);
 
   const [data, setData] = useState({
     firstName:"",
@@ -38,7 +39,7 @@ const PlaceOrder = () => {
     let orderData = {
       address:data,
       items:orderItems,
-      amount:getTotalCartAmount()+2,
+      amount:getTotalCartAmount()+itemsCount,
     }
 
     let response = await axios.post(url+'/api/order/place', orderData,{headers:{token}})
@@ -87,17 +88,17 @@ const PlaceOrder = () => {
           <div>
           <div className="cart-total-detail">
               <p>Subtotal</p>
-              <p>${getTotalCartAmount()}</p>
+              <p><strong>₹</strong>{getTotalCartAmount()}</p>
             </div>
             <hr />
             <div className="cart-total-detail">
               <p>Delivery Fee</p>
-              <p>${getTotalCartAmount()===0?0:2}</p>
+              <p><strong>₹</strong>{itemsCount}</p>
             </div>
             <hr />
             <div className="cart-total-detail">
               <b>Total</b>
-              <b>${getTotalCartAmount()===0?0:getTotalCartAmount()+2}</b>
+              <b><strong>₹</strong>{getTotalCartAmount()===0?0:getTotalCartAmount()+itemsCount}</b>
             </div> 
           </div>
           <button type='submit'>PROCEED TO PAYMENT</button>

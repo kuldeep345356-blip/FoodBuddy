@@ -28,7 +28,7 @@ export const uploadMiddleware = (fieldName) => {
     multerMiddleware(req, res, async (err) => {
       if (err) return res.status(400).json({ error: "File upload failed" });
 
-      if (!req.file) return res.status(400).json({ error: "No file provided" });
+      if (!req.file) return next();
 
       try {
         // Upload to Cloudinary
