@@ -21,7 +21,7 @@ const placeOrder = async (req, res) =>{
 
         const line_items = req.body.items.map((item)=>({
             price_data :{
-                currency: "lkr",
+                currency: "usd",
                 product_data:{
                     name: item.name
                 },
@@ -32,11 +32,11 @@ const placeOrder = async (req, res) =>{
 
         line_items.push({
             price_data :{
-                currency:"lkr",
+                currency:"usd",
                 product_data:{
                     name:"Delivery Charges"
                 },
-                unit_amount:2*100*80
+                unit_amount:1
             },
             quantity:1
         })
@@ -51,7 +51,7 @@ const placeOrder = async (req, res) =>{
         res.json({success:true, session_url:session.url})
     } catch (error) {
         console.log(error)
-        res.json({success:false, message:"Error"})
+        res.json({success:false, message:error.message})
     }
 }
 
@@ -74,22 +74,22 @@ const verifyOrder = async (req, res) =>{
 // user orders for frontend
 const userOrders = async (req,res) => {
     try {
-        const orders = await orderModel.find({userId:req.body.userId})
+        const orders = await orderModel.find({userId:req.body.userId, payment:true}).sort({_id:-1});
         res.json({success:true, data:orders})
     } catch (error) {
         console.log(error)
-        res.json({success:false, message:"Error"})
+        res.json({success:false, message:error.message})
     }
 }
 
 // listing orders for admin panel
 const listOrders = async (req,res) =>{
    try {
-    const orders = await orderModel.find({});
+    const orders = await orderModel.find({payment:true}).sort({_id:-1});
     res.json({success:true, data:orders})
    } catch (error) {
         console.log(error)
-        res.json({success:false, message:"Error"})  
+        res.json({success:false, message:error.message})  
    } 
 }
 

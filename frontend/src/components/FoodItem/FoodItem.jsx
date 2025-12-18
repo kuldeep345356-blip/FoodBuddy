@@ -9,7 +9,7 @@ const FoodItem = ({ id, name, price, description, image }) => {
   return (
     <div className="food-item">
       <div className="food-item-img-container">
-        <img src={image} className="food-item-image" alt="" />
+       {image ? <img src={image} className="food-item-image" alt="" /> : <div className="placeholder-image">No image</div>}
 
         {!cartItems[id] ? (    //changes made 
           <img
@@ -37,9 +37,9 @@ const FoodItem = ({ id, name, price, description, image }) => {
       <div className="food-item-info">
         <div className="food-item-name-rating">
           <p>{name}</p>
-          <div className="star">
+          {/* <div className="star">
             <img src={assets.rating_starts}  alt="" /> 
-          </div>
+          </div> */}
         </div>
         <p className="food-item-desc">{description}</p>
         <p className="food-item-price">${price}</p>

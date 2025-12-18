@@ -7,7 +7,7 @@ const ExploreMenu = ({category, setCategory}) => {
   return (
     <div className='explore-menu' id='explore-menu'>
         <h1>Explore Our Menu</h1>
-        <p className='explore-menu=text'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla, exercitationem excepturi temporibus obcaecati voluptas vitae?</p>
+        <p className='explore-menu=text'>Explore our menu and treat yourself to a world of flavor! From comforting classics to chef’s specials, Food Buddy brings you dishes made with love, freshness, and creativity.</p>
         <div className="explore-menu-list">
             {menu_list.map((item,index)=>{
                 return (

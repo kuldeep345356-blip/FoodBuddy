@@ -1,21 +1,12 @@
 import express from 'express'
-import { addFood, listFood, removeFood } from '../controllers/foodController.js'
-import multer from 'multer'
+import { addFood, listFood, removeFood, updateFood } from '../controllers/foodController.js'
+import { uploadMiddleware } from '../middleware/upload.js'
 
 const foodRouter = express.Router();
 
-// Image Storage Engine
-
-const storage = multer.diskStorage({
-    destination:"uploads",
-    filename: (req,file,cb)=>{
-        return cb(null,`${Date.now()}${file.originalname}`)
-    }
-})
-
-const upload = multer({storage:storage})
-foodRouter.post('/add',upload.single('image'),addFood)
+foodRouter.post('/add',uploadMiddleware("image"),addFood)
 foodRouter.get('/list',listFood)
+foodRouter.put('/update',uploadMiddleware("image"),updateFood)
 foodRouter.post('/remove', removeFood)
 
 export default foodRouter;
